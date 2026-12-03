@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="book_1" model="biblio.web.book">
+        <field name="name">Le Petit Prince</field>
+        <field name="author">Antoine de Saint-Exupéry</field>
+        <field name="copies_available">3</field>
+        <field name="summary">Un aviateur rencontre, dans le désert, un petit prince venu d'une autre planète.</field>
+        <field name="internal_note">Exemplaire 2 à remplacer (couverture abîmée)</field>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="book_2" model="biblio.web.book">
+        <field name="name">L'Étranger</field>
+        <field name="author">Albert Camus</field>
+        <field name="copies_available">0</field>
+        <field name="summary">Meursault, un homme indifférent à tout, commet un meurtre sur une plage d'Alger.</field>
+        <field name="internal_note">Commande en cours chez le fournisseur</field>
+        <field name="is_published" eval="True"/>
+    </record>
+    <record id="book_3" model="biblio.web.book">
+        <field name="name">Nouveauté de la rentrée</field>
+        <field name="author">(sous embargo)</field>
+        <field name="summary">Pas encore annoncé : ne doit pas être visible sur le site.</field>
+        <field name="internal_note">Embargo jusqu'au 15/01</field>
+    </record>
+</odoo>
