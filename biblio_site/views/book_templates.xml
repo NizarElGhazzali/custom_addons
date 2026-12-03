@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="book_list" name="Nos livres">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="container py-5">
+                    <h1 class="mb-4">Nos livres</h1>
+                    <p t-if="not books">Aucun livre publié pour le moment.</p>
+                    <div class="list-group" t-if="books">
+                        <a t-foreach="books" t-as="book" t-attf-href="/livres/#{book['id']}"
+                           class="list-group-item list-group-item-action d-flex justify-content-between align-items-center gap-3">
+                            <span>
+                                <span class="fw-semibold d-block" t-out="book['name']"/>
+                                <span class="text-muted" t-out="book['author'] or 'Auteur non renseigné'"/>
+                            </span>
+                            <span t-if="book['copies_available'] &gt; 0" class="badge text-bg-success">Disponible</span>
+                            <span t-else="" class="badge text-bg-secondary">Tous empruntés</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="book_detail" name="Détail d'un livre">
+        <t t-call="website.layout">
+            <div id="wrap">
+                <div class="container py-5">
+                    <a href="/livres" class="d-inline-block mb-3">← Tous les livres</a>
+                    <h1 t-out="book['name']"/>
+                    <p class="lead" t-out="book['author'] or 'Auteur non renseigné'"/>
+                    <p><strong>Exemplaires disponibles</strong> <span t-out="book['copies_available']"/></p>
+                    <h2 class="h4">Résumé</h2>
+                    <p class="text-break" t-out="book['summary'] or 'Résumé non renseigné.'"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <record id="menu_website_books" model="website.menu">
+        <field name="name">Nos livres</field>
+        <field name="url">/livres</field>
+        <field name="parent_id" ref="website.main_menu"/>
+    </record>
+</odoo>
